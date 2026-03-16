@@ -1,0 +1,286 @@
+/* Простая сетка лендинга Kazakhtelecom */
+
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.kt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+}
+
+.kt-logo {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.kt-logo img {
+  height: 40px;
+}
+
+.kt-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.kt-nav button {
+  border: none;
+  background: transparent;
+  font: inherit;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.kt-nav button:hover {
+  background: var(--code-bg);
+}
+
+.kt-lang {
+  display: flex;
+  gap: 4px;
+}
+
+.kt-lang button {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.kt-lang button.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+main {
+  flex: 1;
+}
+
+.kt-section {
+  padding: 48px 32px;
+  text-align: left;
+}
+
+.kt-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.kt-hero-text h1 {
+  margin-top: 0;
+}
+
+.kt-hero-text p {
+  margin-top: 8px;
+  max-width: 480px;
+}
+
+.kt-hero-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kt-primary,
+.kt-primary-small {
+  border-radius: 999px;
+  border: none;
+  padding: 10px 20px;
+  font-family: var(--sans);
+  font-size: 15px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.kt-primary-small {
+  padding: 8px 16px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.kt-secondary {
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: var(--sans);
+  font-size: 15px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+}
+
+.kt-hero-card {
+  border-radius: 24px;
+  padding: 24px;
+  background: var(--code-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.kt-hero-speed {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.kt-hero-label {
+  font-size: 14px;
+}
+
+.kt-section-subtitle {
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+.kt-tariff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kt-card {
+  border-radius: 18px;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.kt-card-ghost {
+  background: transparent;
+}
+
+.kt-tariff-speed {
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.kt-tariff-price {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.kt-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 16px;
+  font-size: 14px;
+}
+
+.kt-list li::before {
+  content: '•';
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+.kt-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kt-connect .kt-form {
+  max-width: 640px;
+}
+
+.kt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kt-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.kt-form label {
+  flex: 1 1 240px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kt-form input,
+.kt-form select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  font: inherit;
+  background: var(--bg);
+}
+
+.kt-contacts .kt-contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.kt-contact-extra {
+  max-width: 260px;
+}
+
+.kt-footer {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+@media (max-width: 1024px) {
+  .kt-header {
+    padding-inline: 16px;
+    gap: 8px;
+  }
+
+  .kt-nav {
+    display: none;
+  }
+
+  .kt-section {
+    padding: 32px 16px;
+  }
+
+  .kt-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kt-tariff-grid,
+  .kt-benefit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kt-footer {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+}
+
